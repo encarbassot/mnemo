@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Drive Cutre Mejorado</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+
+<body>
+  <h1>📁 Drive Cutre Mejorado</h1>
+  <% if (relpath) { %>
+    <a href="/?path=<%= relpath.split('/').slice(0,-1).join('/') %>">⬅️ Volver</a>
+    <% } %>
+
+      <div class="grid">
+        <% items.forEach(item=> { %>
+          <div class="card" data-relpath="<%= item.relpath %>" data-type="<%= item.type %>">
+            <% if(item.type==='folder' ){ %>
+              <a href="/?path=<%= item.relpath %>">📁 <%= item.name %></a>
+              <% } else if(item.type==='video' ){ %>
+                <div class="icon">🎬</div>
+                <% } else if(item.type==='image' ){ %>
+                  <div class="icon">🖼️</div>
+                  <% } else { %>
+                    <div class="icon">📄</div>
+                    <% } %>
+                      <p>
+                        <%= item.name %> <a href="/files/<%= item.relpath %>" download>⬇️</a>
+                      </p>
+          </div>
+
+          <% }) %>
+      </div>
+
+      <div id="preview">
+        <h2>Previsualización</h2>
+        <div id="preview-content"></div>
+      </div>
+
+      <script src="/public/script.js"></script>
+</body>
+
+</html>
